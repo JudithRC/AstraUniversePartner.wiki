@@ -7,6 +7,6 @@
 - [Estructura del Proyecto](Estructura-del-Proyecto)
 - [API y Backend](API-y-Backend)
 - [Contribuir al Proyecto](Contribuir-al-Proyecto)
-- [Preguntas Frecuentes (FAQ)](Preguntas-Frecuentes)
+- [Preguntas Frecuentes (FAQ)](Preguntas-Frecuentes-(FQA))
 - [Roadmap](Roadmap)
 - [Créditos y Agradecimientos](Créditos-y-Agradecimientos)
