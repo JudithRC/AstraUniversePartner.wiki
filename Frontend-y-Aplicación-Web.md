@@ -1,5 +1,3 @@
-# Frontend y Aplicación Web
-
 En esta sección encontrarás la información básica sobre el frontend que da soporte a Astra Universe Partner.
 
 ---
