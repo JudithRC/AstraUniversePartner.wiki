@@ -1,4 +1,3 @@
-# Contribuir al Proyecto
 
 ¡Gracias por tu interés en contribuir a Astra Universe Partner! Esta sección te guiará sobre cómo puedes aportar al desarrollo, reportar errores o sugerir mejoras.
 
