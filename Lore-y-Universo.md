@@ -1,4 +1,4 @@
-# Lore y Universo
+
 
 En esta sección encontrarás información sobre el universo de Astra: sus galaxias, planetas, razas y el trasfondo que da vida a la experiencia de juego.
 
