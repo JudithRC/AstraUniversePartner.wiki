@@ -19,7 +19,7 @@ Esta sección describe la organización de los archivos y carpetas principales d
 
 /frontend
   /public        # Archivos públicos estáticos (favicon, manifest, imágenes públicas)
-  /src
+  /app
     /assets         # Recursos estáticos: imágenes, fuentes, estilos globales
     /components     # Componentes reutilizables de React (botones, cards, loaders, etc.)
     /context        # Providers y contextos globales de React (ej: auth, tema)
