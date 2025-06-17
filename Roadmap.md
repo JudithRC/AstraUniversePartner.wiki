@@ -1,4 +1,4 @@
-# Roadmap
+
 
 En esta sección puedes consultar las próximas funcionalidades, mejoras y objetivos previstos para **Astra Universe Partner**.
 
@@ -7,7 +7,6 @@ En esta sección puedes consultar las próximas funcionalidades, mejoras y objet
 ## 🚀 Próximas funcionalidades
 
 - Integración de sistema de logros y medallas.
-- Soporte para iOS.
 - Sistema de chat entre usuarios y mensajes privados.
 - Personalización avanzada de personajes (más avatares, accesorios, etc.).
 - Creación de varios personajes.
