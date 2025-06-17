@@ -1,4 +1,4 @@
-# Créditos y Agradecimientos
+
 
 Queremos agradecer a todas las personas que han hecho posible **Astra Universe Partner** y el universo de Astra.
 
