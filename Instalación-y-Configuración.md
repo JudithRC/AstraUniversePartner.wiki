@@ -1,4 +1,4 @@
-# Instalación y Configuración
+
 
 Esta sección te guiará para instalar y configurar Astra Universe Partner en tu entorno local.
 
