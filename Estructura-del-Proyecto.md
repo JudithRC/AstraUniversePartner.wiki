@@ -1,4 +1,4 @@
-# Estructura del Proyecto
+
 
 Esta sección describe la organización de los archivos y carpetas principales del proyecto. Es ideal para quienes deseen entender el proyecto o contribuir a su desarrollo.
 
