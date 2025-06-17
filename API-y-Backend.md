@@ -1,4 +1,4 @@
-# API y Backend
+
 
 En esta sección encontrarás la información básica sobre la API y el backend que dan soporte a Astra Universe Partner.
 
