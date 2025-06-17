@@ -50,8 +50,3 @@ En esta sección encontrarás una explicación detallada de las funcionalidades 
 - Las notificaciones te recordarán que has desbloqueado nuevas habilidades o transformaciones.
 
 ---
-
-## 7. Modo Offline
-
-- Al iniciar la app por primera vez, se descargan los datos principales de planetas y descripciones.
-- Puedes consultar el lore y las fichas de planetas incluso sin conexión a internet.
