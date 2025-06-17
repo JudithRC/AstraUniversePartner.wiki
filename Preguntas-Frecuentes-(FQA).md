@@ -1,4 +1,4 @@
-# Preguntas Frecuentes (FAQ)
+
 
 Aquí encontrarás respuestas a las dudas más comunes sobre **Astra Universe Partner**.
 
