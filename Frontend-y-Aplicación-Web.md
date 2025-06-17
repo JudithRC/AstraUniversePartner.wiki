@@ -24,7 +24,7 @@ En esta sección encontrarás la información básica sobre el frontend que da s
 ```
 /frontend
   /public             # Archivos públicos (favicon, index.html, imágenes públicas)
-  /src
+  /app
     /assets           # Imágenes, íconos y recursos estáticos usados en la app
     /components       # Componentes reutilizables de UI (botones, tarjetas, formularios, etc.)
     /context          # Providers y contextos globales (auth, theme, etc.)
