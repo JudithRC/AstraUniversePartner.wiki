@@ -1,4 +1,4 @@
-# Guía de Usuario
+
 
 En esta sección encontrarás una explicación detallada de las funcionalidades principales de **Astra Universe Partner** y cómo aprovecharlas al máximo.
 
