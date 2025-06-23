@@ -77,35 +77,29 @@ README.md         # Documentación general del proyecto
 * **/public**  
   Archivos estáticos accesibles públicamente (favicon, manifest, imágenes que no requieren procesamiento).
 
-* **/src/assets**  
+* **/app/assets**  
   Imágenes, fuentes, íconos y recursos estáticos usados en la app.
 
-* **/src/components**  
+* **/app/components**  
   Componentes genéricos y reutilizables (botones, tarjetas, spinners, etc.).
 
-* **/src/context**  
+* **/app/context**  
   Providers y contextos globales de React, como autenticación, temas o usuario global.
 
-* **/src/navigation**  
+* **/app/navigation**  
   Lógica y definición de la navegación (React Router, navegadores anidados, breadcrumbs, etc.).
 
-* **/src/routes**  
+* **/app/routes**  
   Definición de las rutas principales y layouts de la app. Aquí se agrupan las rutas y se definen las jerarquías de navegación.
 
-* **/src/screens**  
+* **/app/screens**  
   Vistas principales (pages) de la app, cada una representa una página o sección completa.
 
-* **/src/services**  
+* **/app/services**  
   Lógica para consumo de APIs, configuración de instancias de Axios, manejo de servicios externos, etc.
 
-* **/src/utils**  
+* **/app/utils**  
   Funciones utilitarias y helpers de uso general (formateo de datos, validaciones, etc.).
-
-* **App.tsx**  
-  Componente raíz de la app; aquí se inicializa la app, se configuran providers, rutas y layouts globales.
-
-* **index.tsx**  
-  Punto de entrada principal; monta el componente raíz en el DOM.
 
 * **.env.example**  
   Variables de entorno de ejemplo necesarias para el frontend.
