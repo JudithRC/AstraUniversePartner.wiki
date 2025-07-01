@@ -1,4 +1,4 @@
-
+# Documentación Astra Universe Partner — Backend
 
 En esta sección encontrarás la información básica sobre la API y el backend que dan soporte a Astra Universe Partner.
 
@@ -21,37 +21,42 @@ En esta sección encontrarás la información básica sobre la API y el backend 
 
 ```
 /backend
-  /config         # Configuración general del backend (conexión a DB, variables globales, etc.)
-  /controllers    # Lógica de negocio para cada ruta/endpoint (manejo de peticiones y respuestas)
-  /middlewares    # Middlewares personalizados: autenticación, validaciones, logs, etc.
-  /models         # Definición de los modelos/esquemas de datos (Mongoose)
-  /routes         # Definición de los endpoints y su asociación a controladores y middlewares
-  /utils          # Funciones auxiliares y helpers reutilizables
-  server.js       # Punto de entrada de la API, inicializa el servidor y monta las rutas
+  /api
+    /config         # Configuración general del backend (conexión a DB, variables globales, etc.)
+    /controllers    # Lógica de negocio para cada ruta/endpoint (manejo de peticiones y respuestas)
+    /middlewares    # Middlewares personalizados: autenticación, validaciones, logs, etc.
+    /models         # Definición de los modelos/esquemas de datos (Mongoose)
+    /routes         # Definición de los endpoints y su asociación a controladores y middlewares
+    /utils          # Funciones auxiliares y helpers reutilizables
+    /tests          # Tests automáticos del backend
+  server.js         # Punto de entrada de la API, inicializa el servidor y monta las rutas
 ```
 
 ### Descripción de carpetas y archivos principales
 
-* **/config**  
+* **/api/config**  
   Configuración de la base de datos, variables de entorno y otros parámetros globales de la app.
 
-* **/controllers**  
+* **/api/controllers**  
   Implementa la lógica de negocio de cada endpoint. Aquí se procesan las peticiones, se consulta la base de datos y se preparan las respuestas.
 
-* **/middlewares**  
+* **/api/middlewares**  
   Funciones que se ejecutan antes de los controladores para validar, autenticar o modificar las requests/responses.
 
-* **/models**  
+* **/api/models**  
   Definición de la estructura de los datos que se almacenan (esquemas de usuario, planeta, raza, etc.).
 
-* **/routes**  
+* **/api/routes**  
   Define todos los endpoints de la API y los asocia con sus controladores y middlewares.
 
-* **/utils**  
+* **/api/utils**  
   Helpers para operaciones comunes: manejo de errores, formateo de datos, utilidades varias.
 
+* **/api/tests**  
+  Pruebas automáticas para asegurar la calidad y seguridad del backend.
+
 * **server.js**  
-  Archivo principal que inicializa el servidor Express, conecta la base de datos y monta las rutas.
+  Archivo principal que inicializa el servidor Express, conecta la base de datos y monta las rutas principales de la API.
 
 ---
 
@@ -59,25 +64,113 @@ En esta sección encontrarás la información básica sobre la API y el backend 
 
 ### Autenticación
 
-- `POST /api/auth/register` — Registro de nuevo usuario  
-- `POST /api/auth/login` — Inicio de sesión
+#### `POST /api/auth/register` — Registro de nuevo usuario  
+Crea un nuevo usuario en la plataforma.
+
+**Body esperado**:  
+```json
+{
+  "nombre": "string (requerido, único)",
+  "email": "string (requerido, único, email válido)",
+  "password": "string (requerido, mínimo 6 caracteres)"
+}
+```
+
+**Respuestas**:
+- `201 Created` — Usuario registrado correctamente.  
+  `{ "msg": "Usuario registrado correctamente" }`
+- `400 Bad Request` — Datos inválidos o usuario ya existente.
+
+---
+
+#### `POST /api/auth/login` — Inicio de sesión  
+Permite a un usuario autenticarse y obtener un token JWT.
+
+**Body esperado**:  
+```json
+{
+  "nombre": "string (requerido)",
+  "password": "string (requerido)"
+}
+```
+
+**Respuestas**:
+- `200 OK` — Inicio de sesión exitoso.  
+  ```json
+  {
+    "msg": "Login exitoso",
+    "token": "jwt_token_generado"
+  }
+  ```
+- `400 Bad Request` — Credenciales inválidas o campos faltantes.  
+  ```json
+  {
+    "errores": [
+      { "msg": "Credenciales inválidas" }
+    ]
+  }
+  ```
+
+**Notas de seguridad**:
+- El token JWT debe enviarse en el header `Authorization` como `Bearer <token>` para acceder a rutas protegidas.
+- No se retornan datos sensibles del usuario en la respuesta.
+
+---
 
 ### Usuarios y personajes
 
-- `GET /api/users/:id` — Obtener datos de usuario/personaje  
-- `PUT /api/users/:id` — Actualizar datos de usuario/personaje
+#### `GET /api/users/:id` — Obtener datos de usuario/personaje  
+**Requiere autenticación (JWT)**.
+
+**Header requerido:**  
+```
+Authorization: Bearer <token>
+```
+
+**Respuestas**:
+- `200 OK` — Devuelve los datos del usuario/personaje.
+- `401 Unauthorized` — Si el token es inválido o falta.
+
+---
+
+#### `PUT /api/users/:id` — Actualizar datos de usuario/personaje  
+**Requiere autenticación (JWT)**.
+
+**Header requerido:**  
+```
+Authorization: Bearer <token>
+```
+
+**Respuestas**:
+- `200 OK` — Datos actualizados correctamente.
+- `400 Bad Request` — Datos inválidos.
+- `401 Unauthorized` — Si el token es inválido o falta.
+
+---
 
 ### Planetas y razas
 
-- `GET /api/planets` — Listado de planetas  
-- `GET /api/planets/:id` — Datos de un planeta  
-- `GET /api/races` — Listado de razas  
-- `GET /api/races/:id` — Datos de una raza
+#### `GET /api/planets` — Listado de planetas  
+Devuelve un array con todos los planetas.
+
+#### `GET /api/planets/:id` — Datos de un planeta  
+Devuelve los datos de un planeta específico.
+
+#### `GET /api/races` — Listado de razas  
+Devuelve un array con todas las razas.
+
+#### `GET /api/races/:id` — Datos de una raza  
+Devuelve los datos de una raza específica.
+
+---
 
 ### Habilidades y misiones
 
-- `GET /api/skills` — Listado de habilidades  
-- `GET /api/missions` — Listado de misiones
+#### `GET /api/skills` — Listado de habilidades  
+Devuelve un array con todas las habilidades disponibles.
+
+#### `GET /api/missions` — Listado de misiones  
+Devuelve un array con todas las misiones disponibles.
 
 ---
 
@@ -88,9 +181,7 @@ Crea un archivo `.env` en la raíz del backend con las siguientes variables:
 ```
 MONGODB_URI= # URI de tu base de datos MongoDB Atlas
 JWT_SECRET= # Tu secreto para firmar JWT
-FIREBASE_PROJECT_ID= # ID de tu proyecto Firebase
-FIREBASE_CLIENT_EMAIL= # client_email de tu cuenta de servicio Firebase
-FIREBASE_PRIVATE_KEY= # private_key de tu cuenta de servicio Firebase
+FIREBASE_SERVICE_ACCOUNT_PATH= # Ruta al archivo de cuenta de servicio de Firebase
 PORT = # Puerto en el que se ejecutará tu aplicación
 ```
 
@@ -116,4 +207,4 @@ Esto levantará el backend en el puerto definido en la variable de entorno `PORT
 
 - Asegúrate de que MongoDB está en ejecución si usas la base de datos local.
 - Amplía esta sección según evolucione la API.
-- Consulta el código de cada endpoint en las carpetas `/routes` y `/controllers`.
+- Consulta el código de cada endpoint en las carpetas `/api/routes` y `/api/controllers`.
