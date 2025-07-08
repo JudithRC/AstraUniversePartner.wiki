@@ -148,6 +148,44 @@ Authorization: Bearer <token>
 
 ---
 
+### Galaxias
+
+#### `GET /galaxias` — Listado de galaxias  
+Devuelve un array con todas las galaxias existentes en la base de datos.
+
+**Requiere autenticación (JWT)**.
+
+**Header requerido:**  
+```
+Authorization: Bearer <token>
+```
+
+**Respuesta exitosa**:  
+- `200 OK` — Devuelve un array de objetos con los campos: `_id`, `nombre`, `descripcion`, `imagenURL`.
+
+```json
+[
+  {
+    "_id": "661fc7f216c46f2bb0c48898",
+    "nombre": "Vía Láctea",
+    "descripcion": "Nuestra galaxia",
+    "imagenURL": "https://cdn.example.com/vialactea.jpg"
+  },
+  {
+    "_id": "661fc7f216c46f2bb0c48897",
+    "nombre": "Andrómeda",
+    "descripcion": "Una galaxia cercana",
+    "imagenURL": "https://cdn.example.com/andromeda.jpg"
+  }
+]
+```
+
+**Errores posibles**:
+- `401 Unauthorized` — Token JWT inválido o ausente.
+- `500 Internal Server Error` — Error al acceder a la base de datos.
+
+---
+
 ### Planetas y razas
 
 #### `GET /api/planets` — Listado de planetas  
