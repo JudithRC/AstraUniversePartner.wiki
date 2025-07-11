@@ -186,19 +186,42 @@ Authorization: Bearer <token>
 
 ---
 
-### Planetas y razas
+### Planetas
 
-#### `GET /api/planets` — Listado de planetas  
-Devuelve un array con todos los planetas.
+#### `GET /planetas` — Listado de planetas  
+Devuelve un array con todos los planetas registrados.
 
-#### `GET /api/planets/:id` — Datos de un planeta  
-Devuelve los datos de un planeta específico.
+**Requiere autenticación (JWT)**.
 
-#### `GET /api/races` — Listado de razas  
-Devuelve un array con todas las razas.
+**Header requerido:**
+```
+Authorization: Bearer <token>
+```
 
-#### `GET /api/races/:id` — Datos de una raza  
-Devuelve los datos de una raza específica.
+**Respuesta exitosa**:
+- `200 OK` — Lista de planetas con campos como `_id`, `nombre`, `descripcion`, `coordenadasMapa`, `imagenURL`, `galaxia`.
+
+**Errores posibles**:
+- `401 Unauthorized` — Token JWT inválido o ausente.
+- `500 Internal Server Error` — Error del servidor.
+
+#### `GET /planetas/:id` — Detalles de un planeta  
+Devuelve la información detallada de un planeta específico por ID.
+
+**Requiere autenticación (JWT)**.
+
+**Header requerido:**
+```
+Authorization: Bearer <token>
+```
+
+**Respuesta exitosa**:
+- `200 OK` — Objeto con todos los campos del planeta incluyendo relaciones pobladas: `galaxia`, `fundadorUsuarioID`, `razasAsociadas`.
+
+**Errores posibles**:
+- `401 Unauthorized` — Token inválido o ausente.
+- `404 Not Found` — El ID del planeta no existe.
+- `500 Internal Server Error` — Error inesperado del servidor.
 
 ---
 
